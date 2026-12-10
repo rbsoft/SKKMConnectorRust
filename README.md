@@ -125,27 +125,27 @@ if connector.PrintCheck() {
 
 Имя пакета в Cargo: `skkm-connector`. В коде: `use skkm_connector::*;`.
 
-Подключайте готовый пакет `skkm-connector` (каталог вида `skkm-connector-0.1.0`) как path-зависимость — так же, как в демо-приложении.
+### Подключить к своему проекту
 
-### Собрать пакет
-
-Из корня репозитория коннектора:
-
-```powershell
-.\tools\pack.ps1
-```
-
-Версию задаёт `version` в `Cargo.toml`. Готовый каталог пакета можно положить рядом с вашим приложением (в демо он уже лежит в `packages/`).
-
-### Подключить пакет
+Обычный способ в Rust — зависимость от этого репозитория (каталог с `Cargo.toml` и `src/`):
 
 ```toml
 [dependencies]
-skkm-connector = { version = "0.1.0", path = "packages/skkm-connector-0.1.0" }
+skkm-connector = { path = "../skkm-connector" }
 ```
+
+Путь — относительно `Cargo.toml` вашего приложения. Затем:
 
 ```powershell
 cargo build
 ```
 
-Путь укажите относительно вашего `Cargo.toml`.
+### Сборка архива пакета (Cargo)
+
+Проверка и упаковка в `.crate` :
+
+```powershell
+cargo package
+```
+
+Архив появится в `target/package/skkm-connector-<version>.crate`

@@ -52,7 +52,7 @@ fn add_rows(rows: &mut Vec<ReportValue>, key: &str, value: &Value) {
             }
         }
         Value::Null => {}
-        // Скаляр на корне Result в C# пропускается (`key.Length > 0`).
+        // Скаляр на корне Result пропускается.
         other if !key.is_empty() => {
             rows.push(ReportValue {
                 description: description_for(key).to_string(),
@@ -87,7 +87,7 @@ pub(crate) fn cell_text(key: &str, value: &Value) -> String {
             .and_then(|code| named_code(last_part(key), code))
             .map(str::to_string)
             .unwrap_or_else(|| {
-                // Как GetRawText() в C#: сохраняем текст числа с сервера (`33.00`).
+                // Сохраняем текст числа с сервера (`33.00`).
                 number.as_str().to_string()
             }),
         _ => String::new(),

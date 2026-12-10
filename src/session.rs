@@ -110,7 +110,7 @@ impl SkkmConnector {
                     self.ReportValues = report::from_result(&result);
                     read(self, &result);
                 }
-                // Как в C#: после ответа DocId «из сервера» — в следующий чек коррекции 1.05 сам не уйдёт.
+                // После ответа DocId «из сервера» — в следующий чек коррекции 1.05 сам не уйдёт.
                 self.doc_id_from_response = true;
                 success
             }
@@ -243,7 +243,7 @@ async fn read_response(response: reqwest::Response, host: &str, port: u16) -> Ou
     }
 }
 
-/// Разбирает `Address` на хост и порт (по умолчанию 4398), как в C#.
+/// Разбирает `Address` на хост и порт (по умолчанию 4398).
 fn parse_address(address: &str) -> (String, u16) {
     const DEFAULT_PORT: u16 = 4398;
     let value = address.trim();

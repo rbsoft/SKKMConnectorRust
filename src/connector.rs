@@ -613,20 +613,20 @@ impl SkkmConnector {
         })
     }
 
-    /// Картинка. Выравнивание по центру, как в C# `AddPicture` по умолчанию.
+    /// Картинка. Выравнивание по центру.
     #[allow(non_snake_case)]
     pub fn AddPicture(&mut self, value: impl Into<String>) {
         self.positions
             .add_picture(value.into(), PictureAlignment::Center);
     }
 
-    /// Разделительная линия. В C# по умолчанию `Solid`; в Rust стиль передаётся явно.
+    /// Разделительная линия. Стиль передаётся явно.
     #[allow(non_snake_case)]
     pub fn AddSeparatorLine(&mut self, line_style: LineStyle) {
         self.positions.add_separator(line_style);
     }
 
-    /// Штрихкод. Выравнивание по центру, как в C# `AddBarcode` по умолчанию.
+    /// Штрихкод. Выравнивание по центру.
     #[allow(non_snake_case)]
     pub fn AddBarcode(&mut self, barcode_type: BarcodeType, value: impl Into<String>) {
         self.positions

@@ -24,7 +24,7 @@ pub(crate) fn position_nodes(row: &Position) -> Vec<Json> {
             value,
             alignment,
         } => {
-            // Пустое значение — как в C#: не Barcode, а пустой TextString.
+            // Пустое значение — не Barcode, а пустой TextString.
             if value.is_empty() {
                 vec![text_line("", None, None)]
             } else {

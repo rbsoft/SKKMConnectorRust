@@ -148,4 +148,4 @@ cargo build
 cargo package
 ```
 
-Архив появится в `target/package/skkm-connector-<version>.crate`
+Архив появится в `target/package/skkm-connector-<version>.crate`.

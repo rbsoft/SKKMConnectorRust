@@ -725,7 +725,7 @@ fn enum_code<T>(value: &Value, name: &str, decode: impl Fn(i32) -> Option<T>) ->
     decode(i32::try_from(number).ok()?)
 }
 
-/// Целое из числа JSON или из его текста. `12.5` отсекается до 12, как `(int)` в C#.
+/// Целое из числа JSON или из его текста. `12.5` отсекается до 12.
 fn truncated(value: &Value) -> Option<i64> {
     let number = match value {
         Value::Number(number) => number.to_string().parse::<Decimal>().ok()?,

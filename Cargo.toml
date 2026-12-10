@@ -1,0 +1,15 @@
+[package]
+name = "skkm-connector"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+base64 = "0.22"
+chrono = "0.4.45"
+html-escape = "0.2"
+percent-encoding = "2"
+rust_decimal = "1.43.0"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde_json = { version = "1.0.154", features = ["preserve_order", "arbitrary_precision"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync"] }
+uuid = { version = "1", features = ["v4"] }

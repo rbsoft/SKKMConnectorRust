@@ -148,6 +148,11 @@ impl SkkmConnector {
                 request = request
                     .header("content-type", "application/json")
                     .body(body);
+            } else if matches!(method, HttpMethod::Post) {
+                // POST без тела: иначе сервер отвечает 411 (нет Content-Length).
+                request = request
+                    .header("content-length", "0")
+                    .body(Vec::<u8>::new());
             }
             tokio::select! {
                 biased;

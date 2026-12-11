@@ -42,3 +42,23 @@ pub use amount::IntoAmount;
 pub use chrono::{NaiveDate, NaiveDateTime};
 pub use rust_decimal::Decimal;
 pub use session::{Canceller, HttpMethod};
+
+/// Дата без времени: полночь указанного дня.
+pub fn date(year: i32, month: u32, day: u32) -> NaiveDateTime {
+    datetime(year, month, day, 0, 0, 0)
+}
+
+/// Дата и время.
+pub fn datetime(
+    year: i32,
+    month: u32,
+    day: u32,
+    hour: u32,
+    minute: u32,
+    second: u32,
+) -> NaiveDateTime {
+    NaiveDate::from_ymd_opt(year, month, day)
+        .expect("некорректная дата")
+        .and_hms_opt(hour, minute, second)
+        .expect("некорректное время")
+}

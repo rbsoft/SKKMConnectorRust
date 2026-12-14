@@ -33,8 +33,7 @@ pub use enums::{
     SignMethodCalculation, TaxRate, TaxSystem,
 };
 pub use position::{
-    Fiscal, GoodCode, Position, PositionAgent, PositionIndustry, PositionTable, PositionVendor,
-    TextLine,
+    Fiscal, Position, PositionAgent, PositionIndustry, PositionTable, PositionVendor, TextLine,
 };
 pub use report::ReportValue;
 pub use results::{Counter, DeviceListResponse, KktLicense};

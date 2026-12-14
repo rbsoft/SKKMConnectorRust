@@ -99,7 +99,11 @@ pub enum Position {
 }
 
 /// Товарная позиция. Пустые необязательные строки в JSON не пишутся.
+///
+/// Код маркировки: `Cis` — как есть (в JSON `GoodCodeData.Barcode`),
+/// `Cis_Base64` — в Base64 (в JSON `GoodCodeData.MarkingCode`).
 #[derive(Debug, Clone, PartialEq)]
+#[allow(non_snake_case)]
 pub struct Fiscal {
     pub name: String,
     /// По умолчанию 1.
@@ -119,11 +123,22 @@ pub struct Fiscal {
     pub country_of_origin: String,
     pub customs_declaration: String,
     pub additional_attribute: String,
-    pub fractional_quantity_numerator: i32,
-    pub fractional_quantity_denominator: i32,
+    /// Числитель дробного количества (тег 1293).
+    pub FractionalQuantityNumerator: i32,
+    /// Знаменатель дробного количества (тег 1294).
+    pub FractionalQuantityDenominator: i32,
+    /// Код маркировки (КИЗ) как есть.
+    pub Cis: String,
+    /// Считанный штрихкод маркировки в Base64.
+    pub Cis_Base64: String,
+    /// GTIN (код товара).
+    pub GTIN: String,
+    pub SerialNumber: String,
+    pub CommodityGroup: String,
+    /// «02» — мех, «05» — табак, «1520» — обувь.
+    pub StampType: String,
     pub agent: PositionAgent,
     pub vendor: PositionVendor,
-    pub good_code: GoodCode,
     pub industry: PositionIndustry,
     /// Печатается отдельной строкой сразу после товара.
     pub text: String,
@@ -150,11 +165,16 @@ impl Default for Fiscal {
             country_of_origin: String::new(),
             customs_declaration: String::new(),
             additional_attribute: String::new(),
-            fractional_quantity_numerator: 0,
-            fractional_quantity_denominator: 0,
+            FractionalQuantityNumerator: 0,
+            FractionalQuantityDenominator: 0,
+            Cis: String::new(),
+            Cis_Base64: String::new(),
+            GTIN: String::new(),
+            SerialNumber: String::new(),
+            CommodityGroup: String::new(),
+            StampType: String::new(),
             agent: PositionAgent::default(),
             vendor: PositionVendor::default(),
-            good_code: GoodCode::default(),
             industry: PositionIndustry::default(),
             text: String::new(),
             text_font: None,
@@ -169,18 +189,6 @@ pub struct TextLine {
     pub text: String,
     pub font: Option<PrintFont>,
     pub alignment: Option<PrintAlignment>,
-}
-
-/// Код товара. `barcode` — код маркировки как есть, `marking_code` — тот же код в Base64.
-#[derive(Debug, Clone, PartialEq, Eq, Default)]
-pub struct GoodCode {
-    pub gtin: String,
-    pub serial_number: String,
-    pub commodity_group: String,
-    pub barcode: String,
-    pub marking_code: String,
-    /// «02» — мех, «05» — табак, «1520» — обувь.
-    pub stamp_type: String,
 }
 
 /// Агент по предмету расчёта. Блок уходит, когда заполнена операция.

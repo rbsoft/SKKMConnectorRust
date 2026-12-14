@@ -4,7 +4,7 @@ use base64::Engine;
 
 use crate::json::{Json, group, null_if_blank, object, string_list};
 use crate::{
-    BarcodeType, Fiscal, GoodCode, LineStyle, MeasureOfQuantity, PictureAlignment, Position,
+    BarcodeType, Fiscal, LineStyle, MeasureOfQuantity, PictureAlignment, Position,
     PositionAgent, PositionIndustry, PositionVendor, PrintAlignment, PrintFont,
 };
 
@@ -94,7 +94,7 @@ fn fiscal_string(row: &Fiscal) -> Json {
         ("AgentData", position_agent(&row.agent)),
         ("Vendor", position_vendor(&row.vendor)),
         ("FractionalQuantity", fractional(row)),
-        ("GoodCodeData", good_code(&row.good_code)),
+        ("GoodCodeData", good_code(row)),
         ("IndustryAttribute", position_industry(&row.industry)),
         (
             "AdditionalAttribute",
@@ -145,15 +145,15 @@ fn position_vendor(vendor: &PositionVendor) -> Option<Json> {
 }
 
 fn fractional(row: &Fiscal) -> Option<Json> {
-    if row.fractional_quantity_numerator > 0 && row.fractional_quantity_denominator > 0 {
+    if row.FractionalQuantityNumerator > 0 && row.FractionalQuantityDenominator > 0 {
         Some(object([
             (
                 "Numerator",
-                Some(Json::Int(row.fractional_quantity_numerator)),
+                Some(Json::Int(row.FractionalQuantityNumerator)),
             ),
             (
                 "Denominator",
-                Some(Json::Int(row.fractional_quantity_denominator)),
+                Some(Json::Int(row.FractionalQuantityDenominator)),
             ),
         ]))
     } else {
@@ -161,14 +161,15 @@ fn fractional(row: &Fiscal) -> Option<Json> {
     }
 }
 
-fn good_code(code: &GoodCode) -> Option<Json> {
+/// Cis — в Barcode как есть, Cis_Base64 — в MarkingCode.
+fn good_code(row: &Fiscal) -> Option<Json> {
     group([
-        ("GTIN", null_if_blank(&code.gtin)),
-        ("SerialNumber", null_if_blank(&code.serial_number)),
-        ("CommodityGroup", null_if_blank(&code.commodity_group)),
-        ("Barcode", null_if_blank(&code.barcode)),
-        ("MarkingCode", null_if_blank(&code.marking_code)),
-        ("StampType", null_if_blank(&code.stamp_type)),
+        ("GTIN", null_if_blank(&row.GTIN)),
+        ("SerialNumber", null_if_blank(&row.SerialNumber)),
+        ("CommodityGroup", null_if_blank(&row.CommodityGroup)),
+        ("Barcode", null_if_blank(&row.Cis)),
+        ("MarkingCode", null_if_blank(&row.Cis_Base64)),
+        ("StampType", null_if_blank(&row.StampType)),
     ])
 }
 
